@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MS Esports - TN Free Fire Hub</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+    body { background: #0d0f14; color: #fff; padding-bottom: 80px; }
+    #splash-screen {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: radial-gradient(circle, #2a080d, #0d0f14);
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      z-index: 999999; animation: hideSplash 0.5s ease 2.2s forwards;
+    }
+    @keyframes hideSplash { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+    .splash-logo {
+      width: 110px; height: 110px; background: linear-gradient(135deg, #ff2a4b, #660011);
+      border: 3px solid #ffd700; border-radius: 24px; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; box-shadow: 0 0 30px rgba(255,42,75,0.8);
+      margin-bottom: 16px; animation: pulse 1s infinite alternate;
+    }
+    @keyframes pulse { from { transform: scale(0.95); } to { transform: scale(1.05); } }
+    .loader-bar { width: 170px; height: 5px; background: #232934; border-radius: 5px; margin-top: 20px; overflow: hidden; }
+    .loader-fill { width: 100%; height: 100%; background: #ff2a4b; animation: load 2s ease-in-out forwards; }
+    @keyframes load { from { width: 0%; } to { width: 100%; } }
+    header { background: linear-gradient(90deg, #ff2a4b, #99001a); padding: 15px; text-align: center; position: sticky; top: 0; z-index: 100; }
+    .logo-badge { display: inline-block; background: #0d0f14; color: #ffd700; font-weight: bold; font-size: 12px; padding: 4px 10px; border-radius: 6px; border: 1px solid #ffd700; margin-bottom: 4px; cursor: pointer; }
+    .container { padding: 15px; display: none; }
+    .container.active { display: block; }
+    .section-title { font-size: 15px; margin-bottom: 12px; color: #ff4763; border-left: 4px solid #ff2a4b; padding-left: 8px; font-weight: bold; text-transform: uppercase; }
+    .card { background: #181c24; border-radius: 12px; padding: 15px; margin-bottom: 15px; border: 1px solid #2a303c; }
+    .badge { background: #28a745; font-size: 11px; padding: 3px 8px; border-radius: 4px; font-weight: bold; }
+    .badge-live { background: #ff9800; color: #000; font-size: 11px; padding: 3px 8px; border-radius: 4px; font-weight: bold; }
+    .title { font-size: 17px; margin: 8px 0; font-weight: bold; }
+    .details { display: flex; justify-content: space-between; font-size: 13px; color: #b0b8c4; margin: 10px 0; }
+    .btn { width: 100%; background: #ff2a4b; color: #fff; border: none; padding: 12px; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; margin-top: 8px; }
+    .btn-copy { background: #2563eb; padding: 8px 14px; font-size: 12px; width: auto; margin-top: 0; }
+    .btn-wa { background: #25D366; color: #000; }
+    .btn-tg { background: #0088cc; color: #fff; }
+    .room-row { display: flex; justify-content: space-between; align-items: center; background: #0d0f14; padding: 10px; border-radius: 8px; margin-top: 10px; border: 1px solid #2a303c; }
+    .room-val { font-size: 16px; font-weight: bold; color: #ffd700; }
+    table { width: 100%; border-collapse: collapse; background: #181c24; border-radius: 10px; overflow: hidden; font-size: 13px; }
+    th { background: #232934; color: #ff4763; padding: 10px 8px; text-align: left; }
+    td { padding: 10px 8px; border-bottom: 1px solid #2a303c; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; height: 65px; background: #141820; display: flex; justify-content: space-around; align-items: center; border-top: 2px solid #2a303c; z-index: 500; }
+    .nav-item { background: none; border: none; color: #8b949e; font-size: 11px; font-weight: bold; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; width: 25%; }
+    .nav-item.active { color: #ff2a4b; }
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.88); justify-content: center; align-items: center; padding: 20px; z-index: 1000; }
+    .modal-box { background: #181c24; padding: 20px; border-radius: 12px; width: 100%; max-width: 340px; border: 1px solid #ff2a4b; }
+    input { width: 100%; padding: 10px; margin: 8px 0; border-radius: 6px; border: 1px solid #333; background: #0d0f14; color: #fff; }
+  </style>
+</head>
+<body>
+
+  <div id="splash-screen">
+    <div class="splash-logo">
+      <span style="font-size:36px;font-weight:900;color:#fff;line-height:1;">MS</span>
+      <span style="font-size:10px;font-weight:bold;color:#ffd700;letter-spacing:1px;margin-top:4px;">ESPORTS</span>
+    </div>
+    <h2 style="letter-spacing:2px;">MS ESPORTS</h2>
+    <p style="font-size:12px;color:#ffd700;margin-top:5px;">TAMIL NADU TOURNAMENT HUB</p>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+
+  <header>
+    <div class="logo-badge" onclick="adminTap()">🛡️ MS ESPORTS</div>
+    <h1 style="font-size:21px;">MS ESPORTS</h1>
+    <p style="font-size:12px;opacity:0.9;">Tamil Nadu Free Fire Tournament Hub</p>
+  </header>
+
+  <div id="tab-matches" class="container active">
+    <div class="section-title">Upcoming Matches</div>
+    <div class="card">
+      <span class="badge">FREE ENTRY</span>
+      <div class="title">TN Evening Solo Clash #01</div>
+      <div class="details"><span>Map: Bermuda</span><span>Time: 7:30 PM</span><span>Slots: 38/48</span></div>
+      <button class="btn" onclick="openJoin('TN Evening Solo Clash #01')">JOIN MATCH</button>
+    </div>
+    <div class="card">
+      <span class="badge">FREE ENTRY</span>
+      <div class="title">MS Squad Scrims Night #02</div>
+      <div class="details"><span>Map: Purgatory</span><span>Time: 9:00 PM</span><span>Slots: 10/12</span></div>
+      <button class="btn" onclick="openJoin('MS Squad Scrims Night #02')">JOIN MATCH</button>
+    </div>
+  </div>
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html>
+  <div id="tab-room" class="container">
+    <div class="section-title">Custom Room Details</div>
+    <div class="card">
+      <span class="badge-live">ID PUBLISHED</span>
+      <div class="title" id="activeMatch">TN Evening Solo Clash #01</div>
+      <p style="font-size:12px;color:#9ca3af;">Join 10 mins early. No teaming or hacks.</p>
+      <div class="room-row">
+        <div><div style="font-size:11px;color:#9ca3af;">ROOM ID</div><div class="room-val" id="rId">84920174</div></div>
+        <button class="btn btn-copy" onclick="copyVal('rId')">COPY ID</button>
+      </div>
+      <div class="room-row">
+        <div><div style="font-size:11px;color:#9ca3af;">PASSWORD</div><div class="room-val" id="rPass">MS2026</div></div>
+        <button class="btn btn-copy" onclick="copyVal('rPass')">COPY PASS</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-standings" class="container">
+    <div class="section-title">TN Season 1 Standings</div>
+    <table>
+      <thead><tr><th>#</th><th>Squad / Player</th><th>Booyah</th><th>Kills</th><th>Pts</th></tr></thead>
+      <tbody>
+        <tr style="color:#ffd700;font-weight:bold;"><td>1</td><td>TN 60 Vipers</td><td>3</td><td>28</td><td>64</td></tr>
+        <tr><td>2</td><td>Madurai Kings</td><td>2</td><td>22</td><td>46</td></tr>
+        <tr><td>3</td><td>Chennai Ruthless</td><td>1</td><td>19</td><td>31</td></tr>
+        <tr><td>4</td><td>Kovai Eagles</td><td>0</td><td>15</td><td>21</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="tab-support" class="container">
+    <div class="section-title">Customer Support</div>
+    <div class="card">
+      <div class="title">Need Help, Macha?</div>
+      <p style="font-size:13px;color:#b0b8c4;margin-bottom:10px;">Contact MS Esports admin for slot issues, Room ID help, or hacker reports.</p>
+      <button class="btn btn-wa" onclick="goWa()">💬 CHAT ON WHATSAPP</button>
+      <button class="btn btn-tg" onclick="goTg()">📢 MESSAGE ON TELEGRAM</button>
+    </div>
+    <div class="section-title">Rules & FAQ</div>
+    <div class="card" style="font-size:13px;color:#b0b8c4;line-height:1.5;">
+      <p style="margin-bottom:8px;"><strong style="color:#fff;">1. Room ID Time:</strong> Shared 15 mins before match start.</p>
+      <p style="margin-bottom:8px;"><strong style="color:#fff;">2. Fair Play:</strong> No hacks, panels, or teaming allowed.</p>
+      <p><strong style="color:#fff;">3. Report Hackers:</strong> Send kill-feed video to WhatsApp support.</p>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="goTab('matches', this)"><span style="font-size:18px;">🎮</span><span>Matches</span></button>
+    <button class="nav-item" onclick="goTab('room', this)"><span style="font-size:18px;">🔑</span><span>Room ID</span></button>
+    <button class="nav-item" onclick="goTab('standings', this)"><span style="font-size:18px;">🏆</span><span>Standings</span></button>
+    <button class="nav-item" onclick="goTab('support', this)"><span style="font-size:18px;">🎧</span><span>Support</span></button>
+  </nav>
+
+  <div class="modal" id="joinModal">
+    <div class="modal-box">
+      <h3 id="mTitle" style="color:#ff4763;margin-bottom:10px;">Register</h3>
+      <input type="text" id="pName" placeholder="Free Fire Name">
+      <input type="number" id="pUid" placeholder="Free Fire UID">
+      <input type="text" id="pDist" placeholder="TN District (e.g. Madurai)">
+      <button class="btn" onclick="confirmJoin()">CONFIRM SLOT</button>
+      <button class="btn" style="background:#333;" onclick="closeJoin()">CANCEL</button>
+    </div>
+  </div>
+
+  <div class="modal" id="adminModal">
+    <div class="modal-box">
+      <h3 style="color:#ffd700;margin-bottom:10px;">🛡️ Update Live Room</h3>
+      <input type="text" id="inMatch" placeholder="Match Name">
+      <input type="text" id="inId" placeholder="New Room ID">
+      <input type="text" id="inPass" placeholder="New Password">
+      <button class="btn" style="background:#28a745;" onclick="saveRoom()">UPDATE NOW</button>
+      <button class="btn" style="background:#333;" onclick="closeAdmin()">CLOSE</button>
+    </div>
+  </div>
+
+  <script>
+    if (localStorage.getItem('ms_id')) {
+      document.getElementById('rId').innerText = localStorage.getItem('ms_id');
+      document.getElementById('rPass').innerText = localStorage.getItem('ms_pass');
+      document.getElementById('activeMatch').innerText = localStorage.getItem('ms_match');
+    }
+    function goTab(id, el) {
+      document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      el.classList.add('active');
+    }
+    function openJoin(name) {
+      document.getElementById('mTitle').innerText = name;
+      document.getElementById('joinModal').style.display = 'flex';
+    }
+    function closeJoin() { document.getElementById('joinModal').style.display = 'none'; }
+    function confirmJoin() {
+      var n = document.getElementById('pName').value;
+      var u = document.getElementById('pUid').value;
+      if (!n || !u) { alert("Enter Name & UID!"); return; }
+      alert("Slot Confirmed for " + n + "!");
+      closeJoin();
+    }
+    function copyVal(id) {
+      navigator.clipboard.writeText(document.getElementById(id).innerText);
+      alert("Copied!");
+    }
+    function goWa() {
+      window.open("https:" + "https://wa.me", "_blank");
+    }
+    function goTg() {
+      window.open("https:" + "https://t.me", "_blank");
+    }
+    var taps = 0;
+    function adminTap() {
+      taps++;
+      if (taps === 5) {
+        taps = 0;
+        if (prompt("Admin PIN:") === "1234") { document.getElementById('adminModal').style.display = 'flex'; }
+        else { alert("Wrong PIN!"); }
+      }
+      setTimeout(() => { taps = 0; }, 3000);
+    }
+    function saveRoom() {
+      var m = document.getElementById('inMatch').value || "TN Evening Solo Clash #01";
+      var i = document.getElementById('inId').value;
+      var p = document.getElementById('inPass').value;
+      if (!i || !p) { alert("Enter ID & Pass!"); return; }
+      document.getElementById('activeMatch').innerText = m;
+      document.getElementById('rId').innerText = i;
+      document.getElementById('rPass').innerText = p;
+      localStorage.setItem('ms_match', m);
+      localStorage.setItem('ms_id', i);
+      localStorage.setItem('ms_pass', p);
+      alert("Room Updated!");
+      closeAdmin();
+    }
+    function closeAdmin() { document.getElementById('adminModal').style.display = 'none'; }
+  </script>
+</body>
+</html>
